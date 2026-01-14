@@ -1,0 +1,41 @@
+'th': 'ข้อความที่ถอดความจะปรากฏที่นี่ ในขั้นตอนต่อไปเราจะเชื่อมต่อกับ Whisper AI สำหรับการแปลงเสียงเป็นข้อความที่แม่นยำ นี่คือรุ่นสาธิต',
+                    'zh': '转录文本将出现在这里。在接下来的步骤中，我们将连接到 Whisper AI 进行准确的语音转文本转换。这是演示版本。'
+                };
+                
+                document.getElementById('output').innerHTML = 
+                    <div style="background: #fff; padding: 20px; border-radius: 10px; border: 1px solid #ddd;">
+                        <p style="color: #2d7d46; font-size: 18px; margin-bottom: 15px;">
+                            ✅ <strong>စာသားပြောင်းပြီးပါပြီ!</strong>
+                        </p>
+                        <div style="background: #f9f9f9; padding: 15px; border-radius: 8px; border-left: 4px solid #2d7d46;">
+                            ${demoTexts[language] || demoTexts['my']}
+                        </div>
+                        <div style="margin-top: 20px; color: #666; font-size: 14px;">
+                            <strong>ဖိုင် အချက်အလက်:</strong><br>
+                            • အမျိုးအစား: ${file.type || 'Unknown'}<br>
+                            • အရွယ်အစား: ${(file.size / (1024 * 1024)).toFixed(2)} MB<br>
+                            • ဘာသာစကား: ${document.getElementById('language').options[document.getElementById('language').selectedIndex].text}
+                        </div>
+                    </div>;
+            }, 2500);
+        }
+        
+        function copyText() {
+            const text = document.getElementById('output').innerText;
+            navigator.clipboard.writeText(text);
+            alert('📋 စာသားအား clipboard သို့ ကူးယူပြီးပါပြီ!');
+        }
+        
+        function downloadText() {
+            const text = document.getElementById('output').innerText;
+            const blob = new Blob([text], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'transcription.txt';
+            a.click();
+            alert('💾 စာသားအား ဖိုင်အဖြစ် သိမ်းဆည်းပြီးပါပြီ!');
+        }
+    </script>
+</body>
+</html>
